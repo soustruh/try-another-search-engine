@@ -1,3 +1,6 @@
+// Chrome has no browser namespace, but its chrome namespace returns promises in Manifest V3.
+globalThis.browser ??= chrome;
+
 const searchEngines = [
     {
         id: "google",

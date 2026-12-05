@@ -3,7 +3,8 @@
     "name": "Try another search engine",
     "description": "Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing and Brave search results",
     "icons": {
-        "48": "icons/ses_48.png"
+        "48": "icons/ses_48.png",
+        "128": "icons/ses_128.png"
     },
     "content_scripts": [
         {

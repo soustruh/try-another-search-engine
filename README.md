@@ -1,6 +1,6 @@
 # Try another search engine
 
-Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing, and Brave from a web or image search results page. Choose and reorder the engines in the add-on settings. The add-on is [available on AMO](https://addons.mozilla.org/firefox/addon/try-another-search-engine/) for Firefox 153 and later on desktop and Android.
+Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing, and Brave from a web or image search results page. Choose and reorder the engines in the add-on settings. The add-on is available on [AMO](https://addons.mozilla.org/firefox/addon/try-another-search-engine/) for Firefox 153 and later on desktop and Android, and on the [Chrome Web Store](https://chromewebstore.google.com/detail/gdkoeanholjahpfalimchapbhllmnmhn) for Chrome.
 
 **The add-on collects no data at all, not even telemetry.**
 
@@ -22,22 +22,28 @@ Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing, and Brave from a web or
 1. Build & Try 📦
 
     ```
-    npm run build      # manifest.template.json + src/ + icons/ → dist/, with version 0.0.0
+    npm run build      # manifest.template.json + src/ + icons/ → dist/firefox (Manifest V2) and dist/chrome (Manifest V3), with version 0.0.0
+    npm run pack       # builds dist/ and packs dist/chrome into dist/chrome.zip for the Chrome Web Store
     ```
 
-    To try it in Firefox, open `about:debugging`, click **Load Temporary Add-on…** and select `dist/manifest.json`.
+    To try it in Firefox, open `about:debugging`, click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`. In Chrome, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select `dist/chrome`.
 
 1. Check 🔎
 
     ```
     npm run check      # source formatting (Prettier)
-    npm run lint       # builds dist/ and checks the package against the AMO rules (web-ext)
+    npm run lint       # builds dist/ and checks the Firefox package against the AMO rules (web-ext)
     ```
 
     CI runs both on every push and pull request.
 
 1. Release 🚀
 
-    Create a draft in GitHub Releases with a plain `N.N.N` tag, for example `1.0.2`, and write the release notes in its description. **Publish release** builds the add-on with the tag as its version and sends it with the notes to AMO, where Mozilla reviews it. Drafts, prereleases, and later edits of the description do not go to AMO.
+    Create a draft in GitHub Releases with a plain `N.N.N` tag, for example `1.0.2`, and write the release notes in its description. **Publish release** builds the add-on with the tag as its version. It sends the Firefox package with the notes to AMO and the Chrome package to the Chrome Web Store, where Mozilla and Google review them. Drafts, prereleases, and later edits of the description go nowhere. The Chrome Web Store has no release notes.
 
-    The workflow needs the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` from [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/).
+    The workflow needs:
+
+    - the repository secrets `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` from [AMO API credentials](https://addons.mozilla.org/developers/addon/api/key/)
+    - the repository variables `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT` for a Google Cloud service account that GitHub Actions can use through [Workload Identity Federation](https://github.com/google-github-actions/auth#workload-identity-federation-through-a-service-account), and that is added under **Account** in the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole)
+
+    Store listing texts, screenshots, and the privacy tab change only in the dashboards.
