@@ -40,6 +40,13 @@ function moveEngine(event) {
     saveOptions();
 }
 
+async function resetOptions() {
+    await browser.storage.sync.clear();
+    list.replaceChildren();
+    await restoreOptions();
+}
+
 document.addEventListener("DOMContentLoaded", restoreOptions);
 list.addEventListener("change", saveOptions);
 list.addEventListener("click", moveEngine);
+document.getElementById("reset").addEventListener("click", resetOptions);
