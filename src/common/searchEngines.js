@@ -5,10 +5,10 @@ const searchEngines = [
         icon: "icons/google.png",
         hosts: ["www.google.com", "www.google.cz"],
         web: "https://www.google.com/search?q=",
-        images: "https://www.google.com/search?tbm=isch&q=",
+        images: "https://www.google.com/search?udm=2&q=",
         webPaths: ["/search"],
         imagePaths: ["/search"],
-        imageParameter: ["tbm", "isch"],
+        imageParameter: "udm=2",
     },
     {
         id: "seznam",
@@ -29,7 +29,7 @@ const searchEngines = [
         images: "https://duckduckgo.com/?ia=images&iax=images&q=",
         webPaths: ["/"],
         imagePaths: ["/"],
-        imageParameter: ["ia", "images"],
+        imageParameter: "ia=images",
     },
     {
         id: "ecosia",
@@ -84,11 +84,8 @@ function getSearchPage(url) {
         if (!engine.hosts.includes(url.hostname)) continue;
 
         const isImagePath = engine.imagePaths.includes(url.pathname);
-        const hasImageParameter =
-            !engine.imageParameter ||
-            url.searchParams.get(engine.imageParameter[0]) === engine.imageParameter[1] ||
-            (engine.id === "duckduckgo" && url.searchParams.get("iax") === "images") ||
-            (engine.id === "google" && url.searchParams.get("udm") === "2");
+        const [name, value] = engine.imageParameter?.split("=") ?? [];
+        const hasImageParameter = !name || url.searchParams.get(name) === value;
 
         if (isImagePath && hasImageParameter) {
             return { engine, mode: "images", query };
