@@ -8,11 +8,18 @@ const firefoxDir = `${distDir}/firefox`;
 const chromeDir = `${distDir}/chrome`;
 const packagedDirs = ["src", "icons"];
 const manifestTemplate = "manifest.template.json";
+const chromeIcons = {
+    16: "icons/icon-16.png",
+    32: "icons/icon-32.png",
+    48: "icons/icon-48.png",
+    128: "icons/icon-128.png",
+};
 
-// Chrome runs only Manifest V3 and does not know the Firefox keys.
+// Chrome runs only Manifest V3, does not know the Firefox keys and needs PNG icons.
 function toChromeManifest(firefoxManifest) {
     const { browser_specific_settings, ...manifest } = structuredClone(firefoxManifest);
     manifest.manifest_version = 3;
+    manifest.icons = chromeIcons;
     manifest.web_accessible_resources = [
         {
             resources: firefoxManifest.web_accessible_resources,
