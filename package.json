@@ -6,9 +6,9 @@
         "prepare": "git config core.hooksPath .githooks",
         "format": "prettier --write .",
         "check": "prettier --check .",
-        "prepare:firefox": "node scripts/prepare-firefox.mjs",
-        "lint:firefox": "npm run prepare:firefox && web-ext lint --source-dir dist/firefox",
-        "sign:firefox": "npm run prepare:firefox && web-ext sign --source-dir dist/firefox --channel listed"
+        "build": "node scripts/build.mjs",
+        "lint": "npm run build && web-ext lint --source-dir dist",
+        "sign": "npm run build && web-ext sign --source-dir dist --channel listed"
     },
     "devDependencies": {
         "prettier": "3.9.9",

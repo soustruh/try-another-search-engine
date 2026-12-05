@@ -1,12 +1,16 @@
-import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { writeFileSync } from "node:fs";
 
-const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
-const notes = event.release?.body;
-
-if (typeof notes !== "string" || !notes.trim()) {
+const notes = process.env.RELEASE_NOTES;
+const metadataPath = `${process.env.RUNNER_TEMP}/amo-metadata.json`;
+if (!notes?.trim()) {
     throw new Error("Add release notes to the GitHub release before publishing");
 }
 
-const metadata = { version: { release_notes: { "en-US": notes } } };
-writeFileSync(join(process.env.RUNNER_TEMP, "amo-metadata.json"), JSON.stringify(metadata));
+const metadata = {
+    version: {
+        release_notes: {
+            "en-US": notes,
+        },
+    },
+};
+writeFileSync(metadataPath, JSON.stringify(metadata));
