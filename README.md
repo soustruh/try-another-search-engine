@@ -6,7 +6,7 @@ The extension does not collect telemetry. When you choose a different search eng
 
 ## Development
 
-Requires Node.js 22 or newer.
+Requires Node.js 26 or newer.
 
 ```sh
 npm ci
