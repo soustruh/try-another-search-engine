@@ -9,8 +9,7 @@ async function main() {
         const engines = settings.engineOrder
             .filter((id) => !settings.disabledEngines.includes(id))
             .map((id) => searchEngines.find((engine) => engine.id === id));
-        const destinations = engines.filter((engine) => engine.id !== source.id);
-        if (!destinations.length) return;
+        if (engines.every((engine) => engine.id === source.id)) return;
 
         const toolbar = document.createElement("div");
         toolbar.id = "pmsAddon";
@@ -20,9 +19,10 @@ async function main() {
         links.id = "links";
         toolbar.appendChild(links);
 
-        const searchLinks = destinations.map((engine) => {
+        const searchLinks = engines.map((engine) => {
             const link = document.createElement("a");
             link.title = engine.name;
+            if (engine.id === source.id) link.classList.add("disabled");
             link.setAttribute("aria-label", `Search with ${engine.name}`);
 
             const icon = document.createElement("img");
@@ -60,6 +60,7 @@ function updateToolbar(toolbar, searchLinks, page) {
     const mode = page.mode === "images" ? "images" : "web";
     const query = encodeURIComponent(page.query);
     for (const { engine, link } of searchLinks) {
+        if (engine.id === page.engine.id) continue;
         link.href = engine[mode] + query;
     }
     if (!toolbar.isConnected) document.body.appendChild(toolbar);
