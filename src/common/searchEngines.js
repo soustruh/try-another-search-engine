@@ -63,16 +63,14 @@ const searchEngines = [
     },
 ];
 
-function normalizeEngineSettings(settings = {}) {
+function normalizeEngineSettings({ engineOrder = [], disabledEngines = [] }) {
     const ids = searchEngines.map((engine) => engine.id);
-    const savedOrder = Array.isArray(settings.engineOrder) ? settings.engineOrder : [];
-    const savedDisabled = Array.isArray(settings.disabledEngines) ? settings.disabledEngines : [];
+    const savedIds = engineOrder.filter((id) => ids.includes(id));
+    const newIds = ids.filter((id) => !savedIds.includes(id));
 
     return {
-        engineOrder: [...new Set(savedOrder.filter((id) => ids.includes(id)))].concat(
-            ids.filter((id) => !savedOrder.includes(id)),
-        ),
-        disabledEngines: [...new Set(savedDisabled.filter((id) => ids.includes(id)))],
+        engineOrder: [...savedIds, ...newIds],
+        disabledEngines: disabledEngines.filter((id) => ids.includes(id)),
     };
 }
 

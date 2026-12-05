@@ -2,22 +2,29 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
-        <title>Try another search engine — Settings</title>
         <link rel="stylesheet" href="options.css" />
     </head>
     <body>
-        <main>
-            <section aria-labelledby="enginesHeading">
-                <h2 id="enginesHeading">Search engines</h2>
-                <p class="help">
-                    Choose which engines appear and arrange them in your preferred order. Changes
-                    are saved automatically.
-                </p>
-                <ul id="engineList" class="engineList"></ul>
-            </section>
-        </main>
+        <h2>Search engines</h2>
+        <p>
+            Choose which engines appear and arrange them in your preferred order. Changes are saved
+            automatically.
+        </p>
+        <ul id="engines"></ul>
+
+        <template id="engine">
+            <li>
+                <label><input type="checkbox" /> <img alt="" /> <span></span></label>
+                <button class="up" title="Move up">
+                    <svg viewBox="0 0 24 24"><path d="M12 19V5 M5 12l7-7 7 7" /></svg>
+                </button>
+                <button class="down" title="Move down">
+                    <svg viewBox="0 0 24 24"><path d="M12 5v14 M5 12l7 7 7-7" /></svg>
+                </button>
+            </li>
+        </template>
+
         <script src="../common/searchEngines.js"></script>
         <script src="options.js"></script>
     </body>
