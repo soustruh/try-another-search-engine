@@ -22,30 +22,20 @@
     transition: opacity 200ms;
 }
 
-#pmsAddon a,
-#pmsAddon button {
+#pmsAddon a {
     display: inline-block;
-    margin: 0;
-    border: 0;
     padding: 10px;
-    background: transparent;
     color: var(--text);
-    cursor: pointer;
     font-family: "Segoe UI", sans-serif;
     font-size: 12px;
     line-height: 32px;
+    outline: none;
     text-decoration: none;
-    vertical-align: top;
 }
 
 #pmsAddon a.disabled {
     cursor: default;
     opacity: 0.25;
-}
-
-#pmsAddon :focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: -2px;
 }
 
 #pmsAddon img {
@@ -59,11 +49,11 @@
 }
 
 #pmsAddon a:hover:not(.disabled) img,
-#pmsAddon .closeButton:hover {
+#pmsAddon a#switch:hover {
     transform: scale(1.6);
 }
 
-#pmsAddon .closeButton {
+#pmsAddon a#switch {
     font-weight: bold;
 }
 
@@ -88,8 +78,7 @@
         text-align: center;
     }
 
-    #pmsAddon a,
-    #pmsAddon button {
+    #pmsAddon a {
         line-height: 1;
     }
 }

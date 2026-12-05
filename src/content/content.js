@@ -13,7 +13,6 @@ async function main() {
 
         const toolbar = document.createElement("div");
         toolbar.id = "pmsAddon";
-        toolbar.setAttribute("aria-label", "Try another search engine");
 
         const links = document.createElement("span");
         links.id = "links";
@@ -23,11 +22,10 @@ async function main() {
             const link = document.createElement("a");
             link.title = engine.name;
             if (engine.id === source.id) link.classList.add("disabled");
-            link.setAttribute("aria-label", `Search with ${engine.name}`);
 
             const icon = document.createElement("img");
             icon.src = browser.runtime.getURL(engine.icon);
-            icon.alt = "";
+            icon.alt = engine.name;
             icon.width = 32;
             icon.height = 32;
             link.appendChild(icon);
@@ -36,12 +34,12 @@ async function main() {
             return { engine, link };
         });
 
-        const close = document.createElement("button");
-        close.className = "closeButton";
-        close.type = "button";
+        const close = document.createElement("a");
+        close.id = "switch";
+        close.href = "#";
         close.textContent = "×";
-        close.setAttribute("aria-label", "Close search engine toolbar");
-        close.addEventListener("click", () => {
+        close.addEventListener("click", (event) => {
+            event.preventDefault();
             toolbar.classList.add("hide");
             toolbar.inert = true;
         });
