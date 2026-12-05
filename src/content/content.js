@@ -47,7 +47,7 @@ async function main() {
 
         watchSearchPage((page) => updateToolbar(toolbar, searchLinks, page));
     } catch (error) {
-        console.error("Try another search engine:", error);
+        console.error("Try Another Search Engine:", error);
     }
 }
 

@@ -1,7 +1,7 @@
 {
     "manifest_version": 2,
-    "name": "Try another search engine",
-    "description": "Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing and Brave search results",
+    "name": "Try Another Search Engine",
+    "description": "Repeat your web or image search in another search engine with one click",
     "icons": {
         "48": "icons/icon.svg",
         "96": "icons/icon.svg"

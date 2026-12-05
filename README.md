@@ -1,4 +1,4 @@
-# Try another search engine
+# Try Another Search Engine
 
 Switch between Google, Seznam, DuckDuckGo, Ecosia, Bing, and Brave from a web or image search results page. Choose and reorder the engines in the add-on settings. The add-on is available on [AMO](https://addons.mozilla.org/firefox/addon/try-another-search-engine/) for Firefox 153 and later on desktop and Android, and on the [Chrome Web Store](https://chromewebstore.google.com/detail/gdkoeanholjahpfalimchapbhllmnmhn) for Chrome.
 
