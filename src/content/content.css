@@ -66,19 +66,17 @@
     }
 }
 
-@media (max-width: 799px) {
-    #pmsAddon {
-        top: auto;
-        right: 0;
-        bottom: 20%;
-        left: auto;
-        width: 50px;
-        border-radius: 20px 0 0 20px;
-        padding: 10px 0;
-        text-align: center;
-    }
+#pmsAddon[data-position="right"] {
+    top: auto;
+    right: 0;
+    bottom: 20%;
+    left: auto;
+    width: 50px;
+    border-radius: 20px 0 0 20px;
+    padding: 10px 0;
+    text-align: center;
+}
 
-    #pmsAddon a {
-        line-height: 1;
-    }
+#pmsAddon[data-position="right"] a {
+    line-height: 1;
 }

@@ -21,6 +21,11 @@ h2 {
     font-weight: 600;
 }
 
+/* Space above every heading except the first one. */
+* + h2 {
+    margin-top: 1.5em;
+}
+
 p {
     margin: 0 0 1em;
     color: var(--muted);
@@ -88,8 +93,19 @@ li button {
     place-items: center;
 }
 
+#position {
+    display: flex;
+    gap: 1.5em;
+}
+
+#position label {
+    flex: none;
+    gap: 0.5em;
+}
+
 #reset {
-    margin-top: 1em;
+    display: block;
+    margin-top: 1.5em;
 }
 
 li:first-child .up,

@@ -1,5 +1,6 @@
 const list = document.getElementById("engines");
 const rowTemplate = document.getElementById("engine").content.firstElementChild;
+const positionForm = document.getElementById("position");
 
 function saveOptions() {
     const rows = [...list.children];
@@ -12,9 +13,13 @@ function saveOptions() {
 }
 
 async function restoreOptions() {
-    const settings = normalizeEngineSettings(
-        await browser.storage.sync.get(["engineOrder", "disabledEngines"]),
-    );
+    const stored = await browser.storage.sync.get([
+        "engineOrder",
+        "disabledEngines",
+        "toolbarPosition",
+    ]);
+    const settings = normalizeEngineSettings(stored);
+    positionForm.elements.position.value = stored.toolbarPosition ?? "top";
     for (const id of settings.engineOrder) {
         const engine = searchEngines.find((engine) => engine.id === id);
         const row = rowTemplate.cloneNode(true);
@@ -49,4 +54,7 @@ async function resetOptions() {
 document.addEventListener("DOMContentLoaded", restoreOptions);
 list.addEventListener("change", saveOptions);
 list.addEventListener("click", moveEngine);
+positionForm.addEventListener("change", (event) =>
+    browser.storage.sync.set({ toolbarPosition: event.target.value }),
+);
 document.getElementById("reset").addEventListener("click", resetOptions);

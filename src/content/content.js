@@ -3,9 +3,12 @@ async function main() {
         const source = searchEngines.find((engine) => engine.hosts.includes(location.hostname));
         if (!source) return;
 
-        const settings = normalizeEngineSettings(
-            await browser.storage.sync.get(["engineOrder", "disabledEngines"]),
-        );
+        const stored = await browser.storage.sync.get([
+            "engineOrder",
+            "disabledEngines",
+            "toolbarPosition",
+        ]);
+        const settings = normalizeEngineSettings(stored);
         const engines = settings.engineOrder
             .filter((id) => !settings.disabledEngines.includes(id))
             .map((id) => searchEngines.find((engine) => engine.id === id));
@@ -44,6 +47,16 @@ async function main() {
             toolbar.inert = true;
         });
         toolbar.appendChild(close);
+
+        // Narrow screens have no room for the toolbar at the top.
+        const narrowScreen = matchMedia("(max-width: 799px)");
+        const showPosition = () => {
+            toolbar.dataset.position = narrowScreen.matches
+                ? "right"
+                : (stored.toolbarPosition ?? "top");
+        };
+        showPosition();
+        narrowScreen.addEventListener("change", showPosition);
 
         watchSearchPage((page) => updateToolbar(toolbar, searchLinks, page));
     } catch (error) {
